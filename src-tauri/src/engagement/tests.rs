@@ -473,3 +473,25 @@ async fn findings_from_earlier_runs_in_the_workspace_are_left_out() {
     let found = crate::db::findings::search(&world.db, &Default::default()).await.unwrap();
     assert_eq!(found[0].title, "FIND-002.md");
 }
+
+/// Preflight only reads. The scope uses an address reserved for documentation,
+/// so no real stack can be set up for it.
+#[tokio::test]
+#[ignore = "needs a running Decepticon stack"]
+async fn live_gate_refuses_a_target_the_stack_is_not_set_up_for() {
+    let (db, _dir) = testing::db().await;
+    let scope = testing::scope(&db, "Documentation address", "192.0.2.1").await;
+    let service = Service::new(
+        db,
+        Arc::new(crate::mcp::Client::new(crate::mcp::StdioCaller::launcher())),
+        Arc::new(crate::stack::LocalStack::from_env()),
+        Arc::new(MockGraphSource::new()),
+        Arc::new(Recorder::default()),
+        "alice".into(),
+    );
+    let report = service.preflight(&scope.id, ModelProfile::Eco).await.unwrap();
+    assert!(!report.ready);
+    let passed = |label: &str| report.checks.iter().find(|check| check.label.starts_with(label)).unwrap().passed;
+    assert!(passed("Decepticon answers") && passed("Stack configuration"));
+    assert!(!passed("Enforced scope"));
+}
