@@ -15,6 +15,7 @@ end up in a searchable list, a graph and a report.
 | | |
 | --- | --- |
 | ![Dashboard](docs/screenshots/dashboard.png) | ![Live monitoring](docs/screenshots/live-monitoring.png) |
+| ![First run](docs/screenshots/first-run.png) | ![Dark theme](docs/screenshots/dashboard-dark.png) |
 | ![Findings graph](docs/screenshots/attack-graph.png) | ![Report](docs/screenshots/report.png) |
 
 The images show the built-in demo data.
@@ -26,26 +27,58 @@ npm ci
 npm run dev:mock    # http://127.0.0.1:1420, demo data, contacts nothing
 ```
 
-## Run it
+## Install
 
-You need Node 22, Rust 1.94 or newer, Docker, and Decepticon 2.2.2 with its stack running (`decepticon status`).
+The console controls a [Decepticon](https://github.com/BitterSecurity/Decepticon#install) 2.2.2 installation on the same
+computer. Install that first, together with Docker.
 
-On Debian or Ubuntu, install the libraries Tauri builds against:
+### Ubuntu, Fedora and Garuda
 
-```sh
-sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
-  libayatana-appindicator3-dev libxdo-dev pkgconf patchelf
-```
-
-For macOS and Windows see [Tauri's prerequisites](https://tauri.app/start/prerequisites/). Only Linux has been tested.
+One command finds the right package, checks its checksum and installs it:
 
 ```sh
-npm ci
-npm run tauri dev     # development
-npm run tauri build   # installers in src-tauri/target/release/bundle
+curl -fsSL https://raw.githubusercontent.com/rokon-kit/deception/main/install.sh | bash
 ```
 
-Then:
+Run it again to update. It needs a 64-bit Intel or AMD computer with Ubuntu 24.04 or newer, a supported Fedora release, or
+Garuda or another Arch-based system.
+
+<details>
+<summary>Install by hand</summary>
+
+Download the package from the [latest release](https://github.com/rokon-kit/deception/releases/latest), then:
+
+| System | Command |
+| --- | --- |
+| Ubuntu | `sudo apt install ./decepticon-console-linux-amd64.deb` |
+| Fedora | `sudo dnf install ./decepticon-console-linux-x86_64.rpm` |
+| Garuda, Arch | `sudo pacman -U decepticon-console-linux-x86_64.pkg.tar.zst` |
+
+`SHA256SUMS` in the same release lists the checksums: `sha256sum --check --ignore-missing SHA256SUMS`.
+
+</details>
+
+### Windows
+
+Download and run
+[decepticon-console-windows-x64-setup.exe](https://github.com/rokon-kit/deception/releases/latest/download/decepticon-console-windows-x64-setup.exe).
+It installs for your user only and needs no administrator rights.
+
+The installer is not signed, so Windows may warn about an unknown publisher. Compare its checksum with `SHA256SUMS` in the
+release, then choose **More info** and **Run anyway**.
+
+### Remove it
+
+| System | Command |
+| --- | --- |
+| Ubuntu | `sudo apt remove decepticon-console` |
+| Fedora | `sudo dnf remove decepticon-console` |
+| Garuda, Arch | `sudo pacman -R decepticon-console` |
+| Windows | **Settings → Apps → Installed apps** |
+
+Approved scopes, plans and the audit log stay in your user folder.
+
+## First engagement
 
 1. Bind Decepticon's stack to the system you want to test: run `decepticon start` and create or pick an engagement.
 2. In **Settings**, add the same target as an approved scope, with the contract or ticket that authorizes the test.
@@ -153,8 +186,30 @@ The recorded name is the operating system's user name, which is not proof of ide
 - **Agent output is untrusted.** The agent reads hostile systems, so its text is escaped in reports and never rendered as
   HTML.
 - **Neo4j over HTTP instead of a driver.** Two read-only queries do not justify another protocol stack.
+- **`freezePrototype` is off.** The chart libraries assign to inherited properties and fail to load with it. The content
+  security policy stays strict.
 - **One open engagement at a time**, because a Decepticon stack holds one plan at a time.
 - **Pause is cancel plus checkpoint.** Decepticon has no pause. Resuming passes all safety checks again.
+
+## Build it yourself
+
+You need Node 22 and Rust 1.94 or newer. On Debian or Ubuntu, also install the libraries Tauri builds against:
+
+```sh
+sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev \
+  libayatana-appindicator3-dev libxdo-dev pkgconf patchelf
+```
+
+For other systems see [Tauri's prerequisites](https://tauri.app/start/prerequisites/).
+
+```sh
+npm ci
+npm run tauri dev     # development
+npm run tauri build   # installers in src-tauri/target/release/bundle
+```
+
+To publish a release, set the version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`, then push a
+tag such as `v0.1.0`. GitHub builds every installer, installs the Linux ones on clean systems and publishes them together.
 
 ## Tests
 
@@ -178,9 +233,12 @@ After changing a query, update the offline cache with `cargo sqlx prepare -- --a
 - Written against Decepticon 2.2.2. Other versions are refused if a needed tool is missing.
 - **No full engagement has been run through this application yet.** The MCP connection, the stack checks and the graph queries were
   tested against real services. Planning, execution, pause and resume were tested against simulated ones.
+- **The Windows version has not been tried on a real Windows computer.** Its code is checked and its installer is built
+  automatically. macOS is untested.
 - If the computer fails between starting an execution and recording it, Decepticon may be running while the console still
   shows the plan. Check with `decepticon engagements`.
 
 ## License
 
-MIT. The bundled Liberation fonts use the SIL Open Font License (`src-tauri/fonts/OFL.txt`).
+MIT. The bundled fonts (Liberation, Outfit, Hind Siliguri and Geist Mono) use the SIL Open Font License
+(`src-tauri/fonts/OFL.txt`).

@@ -1,0 +1,33 @@
+# Publishes installers: set the version in tauri.conf.json, then push a tag such as v0.1.0.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag matches the version in tauri.conf.json
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version src-tauri/tauri.conf.json)"
+
+  packages:
+    needs: version
+    uses: ./.github/workflows/packages.yml
+
+  publish:
+    needs: packages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { pattern: package-*, path: dist-packages, merge-multiple: true }
+      - run: cd dist-packages && sha256sum decepticon-console-* > SHA256SUMS && cat SHA256SUMS
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Decepticon Console $GITHUB_REF_NAME" dist-packages/*

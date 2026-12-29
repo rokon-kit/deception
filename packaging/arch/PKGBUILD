@@ -1,0 +1,20 @@
+# Repackages the released build for Arch, Garuda, Manjaro and EndeavourOS, so
+# nothing has to be compiled. Run `makepkg -si` in this directory.
+pkgname=decepticon-console
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Local console for authorized Decepticon engagements'
+arch=('x86_64')
+url='https://github.com/rokon-kit/deception'
+license=('MIT')
+depends=('gtk3' 'webkit2gtk-4.1')
+options=('!strip' '!debug')
+source=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/decepticon-console-linux-amd64.deb"
+        "$pkgname-$pkgver-LICENSE::$url/raw/v$pkgver/LICENSE")
+# The release publishes SHA256SUMS; install.sh checks the finished package.
+sha256sums=('SKIP' 'SKIP')
+
+package() {
+  bsdtar -xf data.tar.* -C "$pkgdir"
+  install -Dm644 "$pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
