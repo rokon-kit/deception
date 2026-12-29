@@ -38,7 +38,7 @@ function Defaults() {
   if (!data) return <Loading />;
   const change = (patch: Partial<SettingsData>) => save.mutate([{ ...data, ...patch }]);
   return (
-    <Card className="max-w-2xl space-y-7 p-6">
+    <Card className="max-w-2xl space-y-7 p-7">
       <Setting title="Model profile" hint="Preselected for new engagements. The running stack must use the same profile.">
         <Segmented
           aria-label="Default model profile"
@@ -69,8 +69,8 @@ function Defaults() {
           value={theme}
           onChange={setTheme}
           options={[
-            { value: "dark", label: "Dark" },
             { value: "light", label: "Light" },
+            { value: "dark", label: "Dark" },
           ]}
         />
       </Setting>
@@ -83,7 +83,7 @@ function Setting({ title, hint, children }: { title: string; hint: string; child
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <p className="text-sm font-medium">{title}</p>
+        <p className="text-sm font-semibold">{title}</p>
         <p className="text-sm text-muted-foreground">{hint}</p>
       </div>
       {children}

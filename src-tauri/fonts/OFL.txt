@@ -2,6 +2,11 @@ Liberation Fonts
 Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.
 Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
 
+Fonts of the user interface
+Outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Hind Siliguri: Copyright (c) 2015 Indian Type Foundry (info@indiantypefoundry.com)
+Geist Mono: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
+
 This Font Software is licensed under the SIL Open Font License,
 Version 1.1.
 

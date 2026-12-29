@@ -24,7 +24,7 @@ export function Select({ value, onChange, options, placeholder, className, ...tr
     <Primitive.Root value={value} onValueChange={onChange}>
       <Primitive.Trigger
         className={cn(
-          "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-left text-sm data-placeholder:text-muted-foreground [&>span]:truncate",
+          "flex h-11 w-full items-center justify-between gap-2 rounded-md border border-input/70 bg-card px-3.5 text-left text-sm transition-colors hover:border-input data-placeholder:text-muted-foreground [&>span]:truncate",
           className,
         )}
         {...trigger}
@@ -38,18 +38,18 @@ export function Select({ value, onChange, options, placeholder, className, ...tr
         <Primitive.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-80 min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border bg-card shadow-lg"
+          className="z-50 max-h-80 min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border bg-card shadow-xl"
         >
-          <Primitive.Viewport className="p-1">
+          <Primitive.Viewport className="p-1.5">
             {options.map((option) => (
               <Primitive.Item
                 key={option.value}
                 value={option.value}
-                className="relative flex cursor-default flex-col rounded px-2 py-1.5 pr-8 text-sm outline-none data-highlighted:bg-raised"
+                className="relative flex cursor-default flex-col rounded-sm px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-soft"
               >
                 <Primitive.ItemText>{option.label}</Primitive.ItemText>
                 {option.detail && <span className="text-xs text-muted-foreground">{option.detail}</span>}
-                <Primitive.ItemIndicator className="absolute top-2 right-2">
+                <Primitive.ItemIndicator className="absolute top-2.5 right-2.5 text-primary-ink">
                   <Check className="size-4" />
                 </Primitive.ItemIndicator>
               </Primitive.Item>

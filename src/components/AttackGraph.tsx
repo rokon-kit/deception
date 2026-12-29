@@ -5,6 +5,7 @@ import type { AttackGraph as Graph } from "@/bindings/AttackGraph";
 import type { GraphNode } from "@/bindings/GraphNode";
 import { Button } from "@/components/ui/button";
 import { SEVERITY_LABEL, humanize } from "@/lib/labels";
+import { cn } from "@/lib/utils";
 
 type Node = NodeObject<GraphNode>;
 type Edge = LinkObject<GraphNode, { kind: string }>;
@@ -12,6 +13,11 @@ type Edge = LinkObject<GraphNode, { kind: string }>;
 /** The chain from the spec: host, then service, then vulnerability. */
 const CORE_KINDS = new Set(["Host", "Service", "Vulnerability", "Finding", "Misconfiguration", "CVE", "URL", "Domain"]);
 const VULNERABLE_KINDS = new Set(["Vulnerability", "Finding", "Misconfiguration", "CVE"]);
+
+const SANS = '"Outfit Variable", "Hind Siliguri", sans-serif';
+const MONO = '"Geist Mono Variable", monospace';
+/** Hosts and services are read digit by digit, so they use the fixed-width font. */
+const isAddress = (node: GraphNode) => shapeOf(node.kind) !== "diamond";
 
 /** Larger graphs show labels only when zoomed in. */
 const MAX_ALWAYS_LABELED = 40;
@@ -100,7 +106,7 @@ export default function AttackGraph({ graph }: { graph: Graph }) {
     context.stroke();
     if (scale < 1.1 && shown.nodes.length > MAX_ALWAYS_LABELED && node.id !== selected?.id) return;
     const label = node.label.length > 28 ? `${node.label.slice(0, 27)}…` : node.label;
-    context.font = `${12 / scale}px "Geist Variable", sans-serif`;
+    context.font = `${(isAddress(node) ? 11 : 12) / scale}px ${isAddress(node) ? MONO : SANS}`;
     context.textAlign = "center";
     context.textBaseline = "top";
     // A halo keeps the text readable where it crosses a link.
@@ -161,14 +167,14 @@ export default function AttackGraph({ graph }: { graph: Graph }) {
                 {selected.kind}
                 {selected.severity && `, ${SEVERITY_LABEL[selected.severity].toLowerCase()} severity`}
               </p>
-              <p className="mt-0.5 font-medium break-words">{selected.label}</p>
+              <p className={cn("mt-0.5 font-medium break-words", isAddress(selected) && "font-mono")}>{selected.label}</p>
               <ul className="mt-4 space-y-3">
                 {neighbours.map(({ edge, other }) => (
                   <li key={`${edge.source}|${edge.kind}|${edge.target}`}>
                     <p className="text-xs text-muted-foreground">
                       {edge.source === selected.id ? humanize(edge.kind.toLowerCase()) : `${humanize(edge.kind.toLowerCase())} (from)`}
                     </p>
-                    <button type="button" className="text-left break-words hover:underline" onClick={() => setSelected(other)}>
+                    <button type="button" className={cn("text-left break-words hover:underline", isAddress(other) && "font-mono text-[0.8125rem]")} onClick={() => setSelected(other)}>
                       {other.label}
                     </button>
                   </li>
@@ -185,7 +191,8 @@ export default function AttackGraph({ graph }: { graph: Graph }) {
                 {shown.nodes.map((node) => (
                   <li key={node.id}>
                     <button type="button" className="text-left break-words hover:underline" onClick={() => setSelected(node)}>
-                      {node.label} <span className="text-xs text-muted-foreground">{node.kind}</span>
+                      <span className={cn(isAddress(node) && "font-mono text-[0.8125rem]")}>{node.label}</span>{" "}
+                      <span className="text-xs text-muted-foreground">{node.kind}</span>
                     </button>
                   </li>
                 ))}

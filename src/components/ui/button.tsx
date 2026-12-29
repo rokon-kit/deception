@@ -4,16 +4,17 @@ import { type ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition duration-200 ease-out disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/88",
-        outline: "border border-input bg-transparent hover:bg-raised",
-        ghost: "text-muted-foreground hover:bg-raised hover:text-foreground",
-        destructive: "border border-danger/50 text-danger hover:bg-danger/10",
+        default: 
+          "bg-primary bg-brand text-primary-foreground shadow-glow hover:-translate-y-px hover:brightness-108 active:translate-y-0 disabled:bg-raised disabled:bg-none disabled:text-muted-foreground disabled:shadow-none",
+        outline: "border border-input/50 bg-card hover:border-primary-ink hover:text-primary-ink disabled:opacity-50",
+        ghost: "text-muted-foreground hover:bg-soft hover:text-primary-ink disabled:opacity-50",
+        destructive: "border border-danger/45 bg-card text-danger hover:border-danger hover:bg-danger-soft disabled:opacity-50",
       },
-      size: { default: "h-9 px-4", sm: "h-8 px-3", lg: "h-12 px-6 text-base", icon: "size-8" },
+      size: { default: "h-11 px-5", sm: "h-9 px-3.5", lg: "h-13 px-6 text-base", icon: "size-9" },
     },
     defaultVariants: { variant: "default", size: "default" },
   },

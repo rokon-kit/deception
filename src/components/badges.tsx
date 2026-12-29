@@ -28,30 +28,33 @@ const SEVERITY: Record<Severity, { icon: LucideIcon; color: string }> = {
 };
 
 /** Icon, color and word together, so that color never carries the meaning alone. */
-export function SeverityBadge({ severity, className }: { severity: Severity; className?: string }) {
+export function SeverityBadge({ severity, plain = false }: { severity: Severity; plain?: boolean }) {
   const { icon: Icon, color } = SEVERITY[severity];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-sm font-medium", className)}>
+    <span
+      className={cn("inline-flex items-center gap-1.5 text-sm font-medium", !plain && "rounded-full py-1 pr-3 pl-2")}
+      style={plain ? undefined : { background: `color-mix(in oklab, var(--${severity}) 13%, var(--card))` }}
+    >
       <Icon className={cn("size-4", color)} strokeWidth={2.4} aria-hidden />
       {SEVERITY_LABEL[severity]}
     </span>
   );
 }
 
-const STATUS: Record<EngagementStatus, { icon: LucideIcon | null; color: string }> = {
-  planning: { icon: null, color: "text-running" },
-  executing: { icon: null, color: "text-running" },
-  plan_input: { icon: CircleHelp, color: "text-waiting" },
-  plan_ready: { icon: ShieldQuestion, color: "text-waiting" },
-  paused: { icon: Pause, color: "text-waiting" },
-  completed: { icon: Check, color: "text-success" },
-  failed: { icon: X, color: "text-danger" },
-  rejected: { icon: CircleSlash, color: "text-muted-foreground" },
-  stopped: { icon: Octagon, color: "text-muted-foreground" },
+const STATUS: Record<EngagementStatus, { icon: LucideIcon | null; color: string; chip: string }> = {
+  planning: { icon: null, color: "text-running", chip: "bg-running-soft" },
+  executing: { icon: null, color: "text-running", chip: "bg-running-soft" },
+  plan_input: { icon: CircleHelp, color: "text-waiting", chip: "bg-waiting-soft" },
+  plan_ready: { icon: ShieldQuestion, color: "text-waiting", chip: "bg-waiting-soft" },
+  paused: { icon: Pause, color: "text-waiting", chip: "bg-waiting-soft" },
+  completed: { icon: Check, color: "text-success", chip: "bg-soft" },
+  failed: { icon: X, color: "text-danger", chip: "bg-danger-soft" },
+  rejected: { icon: CircleSlash, color: "text-muted-foreground", chip: "bg-raised" },
+  stopped: { icon: Octagon, color: "text-muted-foreground", chip: "bg-raised" },
 };
 
 export function StatusBadge({ status }: { status: EngagementStatus }) {
-  const { icon: Icon, color } = STATUS[status];
+  const { icon: Icon, color, chip } = STATUS[status];
   return (
     <motion.span
       // A new key replays the entrance, which marks the change of state.
@@ -59,7 +62,7 @@ export function StatusBadge({ status }: { status: EngagementStatus }) {
       initial={{ opacity: 0, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap"
+      className={cn("inline-flex items-center gap-1.5 justify-self-start rounded-full py-1 pr-3 pl-2 text-sm font-medium whitespace-nowrap", chip)}
       data-status={status}
     >
       {Icon ? (
@@ -78,8 +81,8 @@ export function EnvironmentTag({ environment }: { environment: Environment }) {
   return (
     <span
       className={cn(
-        "rounded border px-1.5 py-0.5 text-xs whitespace-nowrap text-muted-foreground",
-        environment === "production" && "border-danger/60 font-medium text-foreground",
+        "rounded-full border bg-card px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-muted-foreground",
+        environment === "production" && "border-danger/40 bg-danger-soft text-danger",
       )}
     >
       {ENVIRONMENTS[environment]}

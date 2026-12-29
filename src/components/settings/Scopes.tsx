@@ -46,7 +46,7 @@ export function Scopes() {
             <thead className="text-muted-foreground">
               <tr>
                 {["Name", "Target", "Authorization", "Added", "Active", ""].map((title) => (
-                  <th key={title} className="px-4 py-3 font-normal">
+                  <th key={title} className="px-5 py-4 font-medium">
                     {title || <span className="sr-only">Actions</span>}
                   </th>
                 ))}
@@ -55,17 +55,17 @@ export function Scopes() {
             <tbody>
               {data.map((scope) => (
                 <tr key={scope.id} className="border-t align-top">
-                  <td className="px-4 py-3">
-                    <p className="mb-1 font-medium">{scope.name}</p>
+                  <td className="px-5 py-4">
+                    <p className="mb-1.5 font-semibold">{scope.name}</p>
                     <EnvironmentTag environment={scope.environment} />
                   </td>
-                  <td className="px-4 py-3 font-mono break-all">{scope.target}</td>
-                  <td className="max-w-64 px-4 py-3 break-words">{scope.authorization_ref}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">
+                  <td className="px-5 py-4 font-mono break-all">{scope.target}</td>
+                  <td className="max-w-64 px-5 py-4 break-words">{scope.authorization_ref}</td>
+                  <td className="px-5 py-4 whitespace-nowrap text-muted-foreground">
                     {formatDateTime(scope.date_added)}
                     <span className="block">by {scope.added_by}</span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-4">
                     <Switch
                       aria-label={`${scope.name} is active`}
                       checked={scope.active}

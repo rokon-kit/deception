@@ -40,11 +40,11 @@ export function Active() {
           <ul className="mt-2 divide-y text-sm">
             {data.map((engagement) => (
               <li key={engagement.id}>
-                <Link to={`/engagements/${engagement.id}`} className="flex items-center gap-4 py-3 hover:bg-raised">
-                  <span className="w-36">
+                <Link to={`/engagements/${engagement.id}`} className="-mx-3 flex items-center gap-4 rounded-sm px-3 py-3 transition-colors hover:bg-raised">
+                  <span className="w-42">
                     <StatusBadge status={engagement.status} />
                   </span>
-                  <span className="min-w-0 flex-1 truncate">{engagement.scope_name}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{engagement.scope_name}</span>
                   <span className="text-muted-foreground">{formatDateTime(engagement.created_at)}</span>
                 </Link>
               </li>

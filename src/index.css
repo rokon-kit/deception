@@ -2,59 +2,78 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Severity steps were checked with a palette validator against each card color:
+/* Green, warm paper and gold, after the theme of neuronfish.dev/dikkha.
+   Severity steps were checked with a palette validator against each card color:
    adjacent steps stay apart for full and color-deficient vision. They color
    marks only; text next to them uses the normal text colors. */
 :root {
   color-scheme: light;
-  --background: #f6f7f9;
+  --background: #f4f5f1;
   --card: #ffffff;
-  --raised: #f1f2f5;
-  --foreground: #171a21;
-  --muted-foreground: #5d6574;
-  --border: #e0e3e9;
-  --input: #cbd0d9;
-  --primary: #171a21;
+  --raised: #eef0ec;
+  --foreground: #16211d;
+  --muted-foreground: #5d6a65;
+  --border: #e1e4de;
+  --input: #87928c;
+  --primary: #0d6b51;
   --primary-foreground: #ffffff;
-  --ring: #2370cd;
+  --primary-ink: #0b5a44;
+  --soft: #ddefe7;
+  --ring: #0d6b51;
   --critical: #c60425;
   --high: #e56e1b;
   --medium: #e2af27;
   --low: #2370cd;
-  --info: #8790a0;
+  --info: #87928c;
   --running: #2370cd;
-  --success: #118a3c;
-  --waiting: #a86a00;
-  --danger: #c60425;
-  --grid: #e7e9ee;
+  --running-soft: #e3edf9;
+  --success: #0f7d5e;
+  --waiting: #bd800a;
+  --waiting-soft: #fbefcf;
+  --waiting-ink: #7a5306;
+  --danger: #b42318;
+  --danger-soft: #fbe9e6;
+  --grid: #e6e9e4;
+  --gradient: linear-gradient(135deg, #0f7d5e, #0d6b51 55%, #0a5440);
+  --glow: 0 10px 24px -10px #0d6b5199;
+  --lift: 0 1px 2px #16211d0a, 0 12px 28px -22px #16211d40;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0d0f13;
-  --card: #14171d;
-  --raised: #1c2028;
-  --foreground: #eceef2;
-  --muted-foreground: #98a1b1;
-  --border: #262b35;
-  --input: #3a414e;
-  --primary: #eceef2;
-  --primary-foreground: #0d0f13;
-  --ring: #6aa5ff;
+  --background: #0b1411;
+  --card: #12201b;
+  --raised: #1a2b25;
+  --foreground: #e8f2ed;
+  --muted-foreground: #9bb0a7;
+  --border: #22352e;
+  --input: #5a7168;
+  --primary: #0f7d5e;
+  --primary-foreground: #ffffff;
+  --primary-ink: #7fe0bd;
+  --soft: #173a2e;
+  --ring: #7fe0bd;
   --critical: #f41755;
   --high: #b95505;
   --medium: #bc9707;
   --low: #3b82f6;
-  --info: #7b8494;
-  --running: #3b82f6;
-  --success: #2fb463;
-  --waiting: #e0a52e;
-  --danger: #f5486f;
-  --grid: #232833;
+  --info: #7c9188;
+  --running: #5b9bf8;
+  --running-soft: #16294a;
+  --success: #35c08f;
+  --waiting: #e2a522;
+  --waiting-soft: #33290f;
+  --waiting-ink: #f3c65c;
+  --danger: #f77c6c;
+  --danger-soft: #3a1b17;
+  --grid: #20322b;
+  --glow: 0 10px 24px -12px #0f7d5e;
+  --lift: 0 1px 2px #00000040;
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", system-ui, sans-serif;
+  /* Outfit has no Bengali letters, so goals and notes in Bangla use Hind Siliguri. */
+  --font-sans: "Outfit Variable", "Hind Siliguri", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --color-background: var(--background);
   --color-card: var(--card);
@@ -65,6 +84,8 @@
   --color-input: var(--input);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ink: var(--primary-ink);
+  --color-soft: var(--soft);
   --color-ring: var(--ring);
   --color-critical: var(--critical);
   --color-high: var(--high);
@@ -72,9 +93,20 @@
   --color-low: var(--low);
   --color-info: var(--info);
   --color-running: var(--running);
+  --color-running-soft: var(--running-soft);
   --color-success: var(--success);
   --color-waiting: var(--waiting);
+  --color-waiting-soft: var(--waiting-soft);
+  --color-waiting-ink: var(--waiting-ink);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --background-image-brand: var(--gradient);
+  --shadow-glow: var(--glow);
+  --shadow-lift: var(--lift);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-status-pulse: status-pulse 1.8s ease-in-out infinite;
 
   @keyframes status-pulse {
@@ -90,6 +122,14 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    word-spacing: 0.06em;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    @apply bg-soft text-primary-ink;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
@@ -97,6 +137,7 @@
   @media (prefers-reduced-motion: reduce) {
     * {
       animation: none !important;
+      transition: none !important;
     }
   }
 }

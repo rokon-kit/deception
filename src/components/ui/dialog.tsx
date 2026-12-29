@@ -4,8 +4,8 @@ import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
-const overlay = "fixed inset-0 z-40 bg-black/60";
-const panel = "fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-1/2 rounded-lg border bg-card p-6 shadow-2xl";
+const overlay = "fixed inset-0 z-40 bg-[#0a1512]/55 backdrop-blur-[2px]";
+const panel = "fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-1/2 rounded-lg border bg-card p-7 shadow-2xl";
 
 interface DialogProps {
   open: boolean;
@@ -21,7 +21,7 @@ export function Dialog({ open, onOpenChange, title, description, children }: Dia
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className={overlay} />
         <DialogPrimitive.Content className={panel}>
-          <DialogPrimitive.Title className="text-lg font-semibold">{title}</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="text-xl font-semibold">{title}</DialogPrimitive.Title>
           <DialogPrimitive.Description className="mt-1 mb-5 text-sm text-muted-foreground">
             {description}
           </DialogPrimitive.Description>
@@ -52,7 +52,7 @@ export function Confirm({ trigger, title, description, action, onConfirm }: Conf
       <AlertPrimitive.Portal>
         <AlertPrimitive.Overlay className={overlay} />
         <AlertPrimitive.Content className={panel}>
-          <AlertPrimitive.Title className="text-lg font-semibold">{title}</AlertPrimitive.Title>
+          <AlertPrimitive.Title className="text-xl font-semibold">{title}</AlertPrimitive.Title>
           <AlertPrimitive.Description className="mt-2 text-sm text-muted-foreground">
             {description}
           </AlertPrimitive.Description>

@@ -33,13 +33,13 @@ export function PlanGate({ engagement, plan }: PlanGateProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       aria-label="Authorize this test"
-      className="rounded-lg border-2 border-waiting bg-card"
+      className="overflow-hidden rounded-lg border-2 border-waiting bg-card shadow-lift"
     >
-      <div className="flex items-center gap-2.5 border-b-2 border-waiting bg-waiting/12 px-5 py-3.5">
-        <ShieldAlert className="size-5 text-waiting" aria-hidden />
-        <h2 className="font-semibold">Nothing has run yet</h2>
+      <div className="flex items-center gap-2.5 border-b-2 border-waiting bg-waiting-soft px-6 py-4">
+        <ShieldAlert className="size-6 text-waiting-ink" aria-hidden />
+        <h2 className="text-lg font-semibold text-waiting-ink">Nothing has run yet</h2>
       </div>
-      <div className="space-y-5 p-5">
+      <div className="space-y-5 p-6">
         <div>
           <p className="text-sm text-muted-foreground">If you approve, Decepticon will attack</p>
           <p className="mt-1 font-mono text-xl font-semibold break-words" data-testid="gate-target">
@@ -62,11 +62,11 @@ export function PlanGate({ engagement, plan }: PlanGateProps) {
           </Row>
         </dl>
         {production && (
-          <p className="rounded-md border border-danger/60 bg-danger/8 p-3 text-sm">
+          <p className="rounded-md bg-danger-soft p-3.5 text-sm font-medium">
             This is a production system. Testing can disrupt it for real users.
           </p>
         )}
-        <label htmlFor={checkbox} className="flex cursor-pointer gap-3 rounded-md border border-input p-3.5 text-sm leading-relaxed">
+        <label htmlFor={checkbox} className="flex cursor-pointer gap-3 rounded-md border-2 border-input/60 p-4 text-sm leading-relaxed font-medium transition-colors hover:border-input has-data-[state=checked]:border-primary has-data-[state=checked]:bg-soft/50">
           <Checkbox id={checkbox} checked={reviewed} onChange={setReviewed} className="mt-0.5" />
           <span>I read this plan, and I am authorized to test this target.</span>
         </label>

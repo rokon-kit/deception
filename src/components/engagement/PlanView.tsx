@@ -44,7 +44,7 @@ function Fields({ record }: { record: Record<string, unknown> }) {
 function Targets({ label, targets, empty }: { label: string; targets: string[]; empty: string }) {
   return (
     <div>
-      <h3 className="text-sm text-muted-foreground">{label}</h3>
+      <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>
       {targets.length === 0 ? (
         <p className="mt-1 text-sm">{empty}</p>
       ) : (
@@ -72,7 +72,7 @@ export function PlanView({ plan }: { plan: Plan }) {
           {content.narrative || "The planner wrote no summary. Read the documents below."}
         </p>
         {missing > 0 && (
-          <p role="alert" className="mt-4 rounded-md border border-waiting/60 bg-waiting/10 p-3 text-sm">
+          <p role="alert" className="mt-4 rounded-md bg-waiting-soft p-3.5 text-sm">
             This summary is incomplete: Decepticon left out its last {missing.toLocaleString("en")} characters. Ask for a
             shorter one, or read the documents below, which are complete.
           </p>
@@ -86,8 +86,8 @@ export function PlanView({ plan }: { plan: Plan }) {
           <Targets label="Excluded" targets={excluded} empty="No exclusions." />
         </div>
       </Card>
-      <Card className="p-0">
-        <div className="px-5 pt-5 pb-3">
+      <Card className="overflow-hidden p-0">
+        <div className="px-6 pt-6 pb-4">
           <CardTitle>Planning documents</CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">
             {content.published
@@ -99,22 +99,22 @@ export function PlanView({ plan }: { plan: Plan }) {
           const known = DOCUMENTS[document.name];
           return (
             <details key={document.name} className="group border-t">
-              <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3 hover:bg-raised">
+              <summary className="flex cursor-pointer list-none items-center gap-3 px-6 py-3.5 transition-colors hover:bg-raised">
                 <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
-                <span className="text-sm font-medium">{known?.title ?? document.name}</span>
+                <span className="text-sm font-semibold">{known?.title ?? document.name}</span>
                 <span className="hidden text-sm text-muted-foreground md:inline">{known?.about}</span>
                 {!document.from_this_run && (
-                  <span className="ml-auto text-xs text-waiting">Written before this engagement</span>
+                  <span className="ml-auto rounded-full bg-waiting-soft px-2.5 py-0.5 text-xs font-medium text-waiting-ink">Written before this engagement</span>
                 )}
               </summary>
-              <div className="px-5 pt-1 pb-5 pl-12 text-sm">
+              <div className="px-6 pt-1 pb-6 pl-13 text-sm">
                 <Value value={document.content} />
               </div>
             </details>
           );
         })}
         {documents.length === 0 && (
-          <p className="border-t px-5 py-4 text-sm text-muted-foreground">The planner left no documents in the workspace.</p>
+          <p className="border-t px-6 py-4 text-sm text-muted-foreground">The planner left no documents in the workspace.</p>
         )}
       </Card>
     </div>

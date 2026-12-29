@@ -36,13 +36,13 @@ export function PhaseTrack({ activity }: { activity: Activity }) {
         const current = activity.current_phase === phase;
         return (
           <li key={phase} className="min-w-28 flex-1" aria-current={current ? "step" : undefined}>
-            <span className="block h-1 rounded-full bg-raised">
+            <span className="block h-1.5 rounded-full bg-border">
               <span
                 className={cn("block h-full rounded-full", current ? "bg-running" : "bg-success")}
                 style={{ width: `${(done / objectives.length) * 100}%` }}
               />
             </span>
-            <span className={cn("mt-1.5 block text-xs", current ? "font-medium" : "text-muted-foreground")}>
+            <span className={cn("mt-2 block text-sm", current ? "font-semibold" : "text-muted-foreground")}>
               {phaseLabel(phase)} <span className="text-muted-foreground tabular-nums">{done}/{objectives.length}</span>
             </span>
           </li>

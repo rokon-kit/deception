@@ -42,10 +42,17 @@ test("overview pages", async ({ page }) => {
   await shot(page, "approved-scopes");
 });
 
-test("light theme", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("theme", "light"));
+test("first run", async ({ page }) => {
+  await page.goto("/?empty#/");
+  await page.getByRole("heading", { name: "Approve a target" }).waitFor();
+  await page.waitForTimeout(500);
+  await shot(page, "first-run");
+});
+
+test("dark theme", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
   await page.goto("/");
   await page.getByRole("heading", { name: "New findings per day" }).waitFor();
   await page.waitForTimeout(500);
-  await shot(page, "dashboard-light");
+  await shot(page, "dashboard-dark");
 });

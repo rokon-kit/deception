@@ -17,13 +17,13 @@ export function SeverityBars({ counts }: { counts: SeverityCount[] }) {
           <li key={severity}>
             <Link
               to={`/findings?severity=${severity}`}
-              className="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-3 rounded py-1.5 hover:bg-raised"
+              className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-3 rounded-sm py-2 transition-colors hover:bg-raised"
             >
-              <SeverityBadge severity={severity} />
+              <SeverityBadge severity={severity} plain />
               <span className="h-3">
                 {count(severity) > 0 && (
                   <span
-                    className="block h-full min-w-1 rounded-r"
+                    className="block h-full min-w-1 rounded-r-[4px]"
                     style={{ width: `${(count(severity) / largest) * 100}%`, background: `var(--${severity})` }}
                   />
                 )}

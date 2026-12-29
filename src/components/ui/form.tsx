@@ -3,10 +3,10 @@ import { type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes, 
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full rounded-md border border-input bg-background px-3 text-sm placeholder:text-muted-foreground disabled:opacity-50";
+  "w-full rounded-md border border-input/70 bg-card px-3.5 text-sm transition-colors placeholder:text-muted-foreground hover:border-input disabled:opacity-50";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, ...props }, ref) => <input ref={ref} className={cn(field, "h-9", className)} {...props} />,
+  ({ className, ...props }, ref) => <input ref={ref} className={cn(field, "h-11", className)} {...props} />,
 );
 Input.displayName = "Input";
 
@@ -20,7 +20,7 @@ Textarea.displayName = "Textarea";
 export function Field({ id, label, hint, children }: { id: string; label: string; hint?: ReactNode; children: ReactNode }) {
   return (
     <div className="space-y-2">
-      <LabelPrimitive.Root htmlFor={id} className="text-sm font-medium">
+      <LabelPrimitive.Root htmlFor={id} className="block text-sm font-semibold">
         {label}
       </LabelPrimitive.Root>
       {children}

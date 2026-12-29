@@ -33,17 +33,17 @@ export function Reports() {
     <>
       <PageHeader title="Reports" actions={<Export id={selected.id} />} />
       <div className="grid items-start gap-6 lg:grid-cols-[17rem_1fr]">
-        <ul className="divide-y rounded-lg border bg-card" aria-label="Engagements">
+        <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-lift" aria-label="Engagements">
           {reportable.map((engagement) => (
             <li key={engagement.id}>
               <button
                 type="button"
                 aria-current={engagement.id === selected.id}
                 onClick={() => setParams({ engagement: engagement.id }, { replace: true })}
-                className="block w-full px-4 py-3 text-left text-sm hover:bg-raised aria-current:bg-raised"
+                className="block w-full border-l-4 border-transparent py-4 pr-4 pl-4 text-left text-sm transition-colors hover:bg-raised aria-current:border-primary aria-current:bg-soft/50"
               >
-                <span className="block truncate font-medium">{engagement.scope_name}</span>
-                <span className="mt-0.5 mb-1 block text-xs text-muted-foreground">{formatDateTime(engagement.created_at)}</span>
+                <span className="block truncate font-semibold">{engagement.scope_name}</span>
+                <span className="mt-0.5 mb-2 block text-xs text-muted-foreground">{formatDateTime(engagement.created_at)}</span>
                 <StatusBadge status={engagement.status} />
               </button>
             </li>
@@ -83,7 +83,7 @@ function Preview({ id }: { id: string }) {
   if (error) return <ErrorNotice error={error} />;
   if (data === undefined) return <Loading />;
   return (
-    <article className="min-w-0 space-y-3.5 rounded-lg border bg-card px-8 py-7 text-sm leading-relaxed" aria-label="Report preview">
+    <article className="min-w-0 space-y-3.5 rounded-lg border bg-card px-10 py-9 shadow-lift text-sm leading-relaxed" aria-label="Report preview">
       {blocks.map((block, index) => (
         <Block key={index} block={block} />
       ))}
@@ -94,7 +94,7 @@ function Preview({ id }: { id: string }) {
 function Block({ block }: { block: ReportBlock }) {
   switch (block.type) {
     case "heading":
-      if (block.level === 1) return <h2 className="text-xl font-semibold">{block.text}</h2>;
+      if (block.level === 1) return <h2 className="text-2xl font-bold tracking-tight">{block.text}</h2>;
       if (block.level === 2) return <h3 className="border-b pt-4 pb-1.5 text-base font-semibold">{block.text}</h3>;
       return <h4 className="pt-3 font-semibold break-words">{block.text}</h4>;
     case "label":

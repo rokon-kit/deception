@@ -69,7 +69,7 @@ function Scroller({ count, empty, children }: { count: number; empty: string; ch
     if (follow && box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [count, follow]);
   return (
-    <div ref={box} role="log" tabIndex={0} aria-label="Engagement log" className="h-[calc(100vh-24rem)] min-h-72 overflow-y-auto rounded-md border bg-background py-2 font-mono text-xs leading-relaxed">
+    <div ref={box} role="log" tabIndex={0} aria-label="Engagement log" className="h-[calc(100vh-24rem)] min-h-72 overflow-y-auto rounded-lg border bg-card py-3 font-mono shadow-lift text-xs leading-relaxed">
       {count === 0 ? <p className="p-4 text-muted-foreground">{empty}</p> : <ol>{children}</ol>}
     </div>
   );
@@ -86,8 +86,8 @@ export function LogPanel({ id, phase, live }: { id: string; phase: Phase; live: 
       value={tab}
       onChange={setTab}
       extra={
-        <label className="flex items-center gap-2 pb-2.5 text-sm text-muted-foreground">
-          <input type="checkbox" checked={followLog} onChange={(event) => setFollowLog(event.target.checked)} />
+        <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-muted-foreground">
+          <input type="checkbox" className="size-4 accent-primary" checked={followLog} onChange={(event) => setFollowLog(event.target.checked)} />
           Follow
         </label>
       }

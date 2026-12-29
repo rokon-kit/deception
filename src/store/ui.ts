@@ -18,7 +18,7 @@ interface UiState {
 }
 
 function savedTheme(): Theme {
-  return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+  return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
 }
 
 export const useUi = create<UiState>()((set) => ({

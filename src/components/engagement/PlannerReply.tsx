@@ -33,7 +33,7 @@ export function PlannerReply({ id, question }: { id: string; question: string | 
             placeholder={question === null ? "Leave out password guessing" : undefined}
           />
         </Field>
-        <div className="mt-3 flex justify-between gap-2">
+        <div className="mt-4 flex justify-between gap-2">
           <Button type="submit" variant="outline" disabled={message.trim() === "" || send.isPending}>
             {question === null ? "Request changes" : "Send answer"}
           </Button>

@@ -1,5 +1,8 @@
-import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/outfit/wght.css";
+import "@fontsource/hind-siliguri/bengali-400.css";
+import "@fontsource/hind-siliguri/bengali-500.css";
+import "@fontsource/hind-siliguri/bengali-600.css";
 import "../src/index.css";
 import type { Preview } from "@storybook/react-vite";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -12,9 +15,9 @@ const client = new QueryClient();
 
 const preview: Preview = {
   globalTypes: {
-    theme: { description: "Theme", toolbar: { icon: "contrast", items: ["dark", "light"], dynamicTitle: true } },
+    theme: { description: "Theme", toolbar: { icon: "contrast", items: ["light", "dark"], dynamicTitle: true } },
   },
-  initialGlobals: { theme: "dark" },
+  initialGlobals: { theme: "light" },
   parameters: { layout: "padded", backgrounds: { disable: true } },
   decorators: [
     function WithApp(Story, { globals }) {

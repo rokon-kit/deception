@@ -50,12 +50,12 @@ export function Findings() {
       />
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <div className="relative w-72">
-          <Search className="absolute top-2.5 left-3 size-4 text-muted-foreground" aria-hidden />
+          <Search className="absolute top-3.5 left-3.5 size-4 text-muted-foreground" aria-hidden />
           <Input
             type="search"
             aria-label="Search findings"
             placeholder="Search all findings"
-            className="pl-9"
+            className="pl-10"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -75,7 +75,7 @@ export function Findings() {
           {SEVERITIES.map((severity) => (
             <label
               key={severity}
-              className="cursor-pointer rounded-md border px-2.5 py-1.5 opacity-70 has-checked:border-foreground has-checked:bg-raised has-checked:opacity-100 has-focus-visible:outline-2 has-focus-visible:outline-ring"
+              className="cursor-pointer rounded-full border-2 border-transparent transition-colors hover:border-input/50 has-checked:border-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
             >
               <input
                 type="checkbox"
@@ -130,20 +130,20 @@ function FindingList({ findings, filtered }: { findings: Finding[]; filtered: bo
   }
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <ul className="max-h-[calc(100vh-17rem)] divide-y overflow-y-auto rounded-lg border bg-card" aria-label="Findings">
+      <ul className="max-h-[calc(100vh-18rem)] divide-y overflow-y-auto rounded-lg border bg-card shadow-lift" aria-label="Findings">
         {findings.map((finding) => (
           <li key={finding.id}>
             <button
               type="button"
               aria-current={finding.id === selected.id}
               onClick={() => setSelectedId(finding.id)}
-              className="block w-full px-4 py-3 text-left hover:bg-raised aria-current:bg-raised"
+              className="block w-full border-l-4 border-transparent py-4 pr-5 pl-4 text-left transition-colors hover:bg-raised aria-current:border-primary aria-current:bg-soft/50"
             >
               <span className="flex items-center justify-between gap-3">
                 <SeverityBadge severity={finding.severity} />
                 <span className="truncate text-xs text-muted-foreground">{finding.engagement_name}</span>
               </span>
-              <span className="mt-1 block text-sm break-words">{finding.title}</span>
+              <span className="mt-2 block font-medium break-words">{finding.title}</span>
               {finding.asset && (
                 <span className="mt-0.5 block truncate font-mono text-xs text-muted-foreground">{finding.asset}</span>
               )}
@@ -167,16 +167,16 @@ function FindingDetail({ finding }: { finding: Finding }) {
     ["Source", SOURCE[finding.source]],
   ].filter(([, value]) => value);
   return (
-    <article className="space-y-6 lg:sticky lg:top-6">
+    <article className="space-y-6 rounded-lg border bg-card p-7 shadow-lift lg:sticky lg:top-6">
       <header>
         <SeverityBadge severity={finding.severity} />
-        <h2 className="mt-1.5 text-lg font-semibold break-words">{finding.title}</h2>
+        <h2 className="mt-3 text-xl font-semibold break-words">{finding.title}</h2>
       </header>
       <dl className="grid grid-cols-[7rem_1fr] gap-y-1.5 text-sm">
         {facts.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 break-words">{value}</dd>
+            <dd className={cn("min-w-0 break-words", label === "Where" && "font-mono text-[0.8125rem] leading-5")}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -184,7 +184,7 @@ function FindingDetail({ finding }: { finding: Finding }) {
       {finding.evidence && (
         <section>
           <h3 className="mb-1.5 text-sm font-semibold">Evidence</h3>
-          <pre className="max-h-72 overflow-auto rounded-md border bg-card p-3 font-mono text-xs whitespace-pre-wrap">{finding.evidence}</pre>
+          <pre className="max-h-72 overflow-auto rounded-md bg-background p-4 font-mono text-xs whitespace-pre-wrap">{finding.evidence}</pre>
         </section>
       )}
       <Section title="Remediation" text={finding.remediation || "Decepticon gave no advice. The report adds general guidance."} />
@@ -209,7 +209,7 @@ function GraphTab({ id }: { id: string }) {
   return (
     <>
       {data.stale_reason && (
-        <p className="mb-3 text-sm text-waiting" role="status">
+        <p className="mb-3 rounded-md bg-waiting-soft px-4 py-3 text-sm text-waiting-ink" role="status">
           Showing the last saved copy. {data.stale_reason}.
         </p>
       )}
