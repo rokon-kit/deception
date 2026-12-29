@@ -1,0 +1,14 @@
+node_modules/
+dist/
+storybook-static/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.tsbuildinfo
+*.local
+.env
+*.db
+*.db-shm
+*.db-wal
+test-results/
+playwright-report/
+.DS_Store
