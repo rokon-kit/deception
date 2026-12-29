@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Severity steps were checked with a palette validator against each card color:
+   adjacent steps stay apart for full and color-deficient vision. They color
+   marks only; text next to them uses the normal text colors. */
+:root {
+  color-scheme: light;
+  --background: #f6f7f9;
+  --card: #ffffff;
+  --raised: #f1f2f5;
+  --foreground: #171a21;
+  --muted-foreground: #5d6574;
+  --border: #e0e3e9;
+  --input: #cbd0d9;
+  --primary: #171a21;
+  --primary-foreground: #ffffff;
+  --ring: #2370cd;
+  --critical: #c60425;
+  --high: #e56e1b;
+  --medium: #e2af27;
+  --low: #2370cd;
+  --info: #8790a0;
+  --running: #2370cd;
+  --success: #118a3c;
+  --waiting: #a86a00;
+  --danger: #c60425;
+  --grid: #e7e9ee;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d0f13;
+  --card: #14171d;
+  --raised: #1c2028;
+  --foreground: #eceef2;
+  --muted-foreground: #98a1b1;
+  --border: #262b35;
+  --input: #3a414e;
+  --primary: #eceef2;
+  --primary-foreground: #0d0f13;
+  --ring: #6aa5ff;
+  --critical: #f41755;
+  --high: #b95505;
+  --medium: #bc9707;
+  --low: #3b82f6;
+  --info: #7b8494;
+  --running: #3b82f6;
+  --success: #2fb463;
+  --waiting: #e0a52e;
+  --danger: #f5486f;
+  --grid: #232833;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+  --color-info: var(--info);
+  --color-running: var(--running);
+  --color-success: var(--success);
+  --color-waiting: var(--waiting);
+  --color-danger: var(--danger);
+  --animate-status-pulse: status-pulse 1.8s ease-in-out infinite;
+
+  @keyframes status-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+    }
+  }
+}
