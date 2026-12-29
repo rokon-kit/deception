@@ -8,12 +8,13 @@ use rmcp::service::{RoleClient, RunningService, ServiceError};
 use rmcp::transport::TokioChildProcess;
 use rmcp::{Peer, ServiceExt};
 use serde_json::{Map, Value};
-use tokio::process::Command;
 use tokio::sync::Mutex;
 use tokio::time::timeout;
 
 use super::ToolCaller;
 use crate::error::{AppError, AppResult};
+use crate::process::server;
+use crate::stack::decepticon_home;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 /// Longer than the server's own 60 second limit, so its error arrives first.
@@ -41,9 +42,7 @@ impl StdioCaller {
         if let Some(running) = session.as_ref().filter(|running| !running.is_transport_closed()) {
             return Ok(running.peer().clone());
         }
-        let mut command = Command::new(&self.program);
-        command.args(&self.arguments);
-        let (transport, _) = TokioChildProcess::builder(command)
+        let (transport, _) = TokioChildProcess::builder(server(&self.program, &self.arguments))
             .stderr(Stdio::null())
             .spawn()
             .map_err(|e| AppError::Unreachable(format!("could not run {}: {e}", self.program.display())))?;
@@ -122,17 +121,21 @@ fn find_launcher() -> PathBuf {
         return PathBuf::from(path);
     }
     let name = if cfg!(windows) { "decepticon.exe" } else { "decepticon" };
-    let on_path =
-        std::env::var_os("PATH").into_iter().flat_map(|path| std::env::split_paths(&path).collect::<Vec<_>>());
-    let usual = std::env::home_dir()
-        .into_iter()
-        .flat_map(|home| [home.join(".local/bin"), home.join("bin")])
-        .chain([PathBuf::from("/usr/local/bin"), PathBuf::from("/opt/homebrew/bin")]);
-    on_path
-        .chain(usual)
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    std::env::split_paths(&path)
+        .chain(usual_directories(std::env::home_dir(), decepticon_home()))
         .map(|dir| dir.join(name))
         .find(|candidate| candidate.is_file())
         .unwrap_or_else(|| PathBuf::from(name))
+}
+
+/// Where Decepticon's own installers put the launcher: `~/.local/bin` on Linux
+/// and macOS, `bin` inside its home directory on Windows.
+fn usual_directories(home: Option<PathBuf>, decepticon_home: PathBuf) -> Vec<PathBuf> {
+    home.into_iter()
+        .flat_map(|home| [home.join(".local/bin"), home.join("bin")])
+        .chain([decepticon_home.join("bin"), "/usr/local/bin".into(), "/opt/homebrew/bin".into()])
+        .collect()
 }
 
 #[cfg(test)]
@@ -186,6 +189,14 @@ mod tests {
     async fn a_missing_launcher_is_reported_as_unreachable() {
         let client = Client::new(StdioCaller::new("/nonexistent/decepticon".into(), vec![]));
         assert!(matches!(client.check_contract().await, Err(AppError::Unreachable(_))));
+    }
+
+    #[test]
+    fn looks_where_the_installers_put_the_launcher() {
+        let directories = usual_directories(Some("home".into()), PathBuf::from("home/.decepticon"));
+        for expected in ["home/.local/bin", "home/.decepticon/bin"] {
+            assert!(directories.contains(&PathBuf::from(expected)), "{expected}");
+        }
     }
 
     #[test]

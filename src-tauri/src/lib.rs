@@ -10,6 +10,7 @@ mod error;
 mod findings;
 mod mcp;
 mod model;
+mod process;
 mod report;
 mod scope;
 mod stack;

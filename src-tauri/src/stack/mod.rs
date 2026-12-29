@@ -9,10 +9,10 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use tokio::process::Command;
 use tokio::time::timeout;
 
 use crate::error::{AppError, AppResult};
+use crate::process::command;
 
 const EXEC_TIMEOUT: Duration = Duration::from_secs(15);
 const MAX_FILE_BYTES: u64 = 1024 * 1024;
@@ -83,7 +83,7 @@ pub fn decepticon_home() -> PathBuf {
 #[async_trait]
 impl Stack for LocalStack {
     async fn snapshot(&self) -> AppResult<StackSnapshot> {
-        let run = Command::new("docker").args(["exec", &self.container, "sh", "-c", PROBE]).kill_on_drop(true).output();
+        let run = command("docker").args(["exec", &self.container, "sh", "-c", PROBE]).kill_on_drop(true).output();
         let output = timeout(EXEC_TIMEOUT, run)
             .await
             .map_err(|_| AppError::Unreachable("Docker did not answer in time".into()))?
