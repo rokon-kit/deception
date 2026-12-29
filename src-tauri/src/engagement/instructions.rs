@@ -3,6 +3,8 @@
 use crate::model::{Engagement, Plan};
 
 const MAX_SUMMARY_CHARS: usize = 4_000;
+/// The MCP transcript cuts messages at 2,000 characters.
+const SUMMARY_LIMIT: &str = "Keep the summary under 1,800 characters, because longer ones reach the operator cut off.";
 
 pub fn planning(engagement: &Engagement) -> String {
     format!(
@@ -14,7 +16,7 @@ pub fn planning(engagement: &Engagement) -> String {
          Read plan/roe.json first and stay inside it. Write the full planning bundle under plan/ and call \
          complete_engagement_planning when it validates. The operator is not at a prompt: prefer stating an \
          assumption in the plan over asking a question. Finish with a plain-language summary that covers what \
-         will be tested, how, the main risks, and what is excluded.",
+         will be tested, how, the main risks, and what is excluded. {SUMMARY_LIMIT}",
         target = engagement.target,
         authorization = engagement.authorization_ref,
         environment = engagement.environment,
@@ -26,7 +28,7 @@ pub fn revision(message: &str) -> String {
     format!(
         "Message from the operator about the plan:\n\n{message}\n\n\
          Update the planning documents as needed, stay inside plan/roe.json, do not start any testing, and \
-         finish with an updated plain-language summary of the whole plan.",
+         finish with an updated plain-language summary of the whole plan. {SUMMARY_LIMIT}",
     )
 }
 
