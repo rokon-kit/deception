@@ -148,3 +148,18 @@ fn pdf_is_written() {
         std::fs::write(path, bytes).unwrap();
     }
 }
+
+/// The UI preview parses this file in its own tests, so the two stay in step.
+/// Run with `UPDATE_GOLDEN=1` after an intended change.
+#[test]
+fn markdown_matches_the_sample_the_preview_is_tested_with() {
+    let mut fixed = finding(Severity::Critical, "Reads *any* invoice | id=1 <b>");
+    fixed.remediation = "Check the owner.\n- Return 404\n# not a heading".into();
+    fixed.evidence = "```\nfenced\n```".into();
+    let text = markdown(&blocks(EngagementStatus::Completed, &[fixed, finding(Severity::Low, "Banner")]));
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../src/test/report-sample.md");
+    if std::env::var_os("UPDATE_GOLDEN").is_some() {
+        std::fs::write(path, &text).unwrap();
+    }
+    assert_eq!(std::fs::read_to_string(path).unwrap(), text);
+}
