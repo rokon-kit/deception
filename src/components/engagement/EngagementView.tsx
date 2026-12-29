@@ -10,6 +10,7 @@ import { PlanGate } from "@/components/engagement/PlanGate";
 import { PlanView } from "@/components/engagement/PlanView";
 import { PlannerReply } from "@/components/engagement/PlannerReply";
 import { Agents, Objectives, PhaseTrack } from "@/components/engagement/Progress";
+import { Steps } from "@/components/Steps";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Confirm } from "@/components/ui/dialog";
@@ -34,6 +35,7 @@ export function EngagementView({ id }: { id: string }) {
         </span>
         <span className="mt-2 block max-w-[70ch]">{engagement.goal}</span>
       </PageHeader>
+      <Steps engagement={engagement} />
       <Stage detail={data} />
     </>
   );
@@ -54,7 +56,7 @@ function Stage({ detail: { engagement, plan, approval } }: { detail: EngagementD
     case "plan_input":
       return (
         <div className="space-y-5">
-          <Card className="border-waiting">
+          <Card className="border-2 border-waiting bg-waiting-soft">
             <CardTitle>The planner needs an answer</CardTitle>
             <p className="mt-2 max-w-[70ch] whitespace-pre-wrap">{engagement.status_note}</p>
           </Card>
@@ -65,7 +67,7 @@ function Stage({ detail: { engagement, plan, approval } }: { detail: EngagementD
     case "plan_ready":
       if (!plan) return <Loading />;
       return (
-        <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_23rem]">
           <PlanView plan={plan} />
           <div className="space-y-5 lg:sticky lg:top-6">
             <PlanGate key={plan.digest} engagement={engagement} plan={plan} />
@@ -77,7 +79,7 @@ function Stage({ detail: { engagement, plan, approval } }: { detail: EngagementD
       return (
         <div className="space-y-6">
           {engagement.status_note && (
-            <p className="rounded-md border px-4 py-3 text-sm" role="status">
+            <p className="rounded-md border bg-card px-5 py-3.5 text-sm" role="status">
               {engagement.status_note}
             </p>
           )}
@@ -87,7 +89,7 @@ function Stage({ detail: { engagement, plan, approval } }: { detail: EngagementD
           )}
           {plan && (
             <details>
-              <summary className="cursor-pointer text-sm font-medium">
+              <summary className="cursor-pointer text-sm font-semibold text-primary-ink">
                 {approval ? `Plan approved by ${approval.approved_by}` : "Plan that was not approved"}
               </summary>
               <div className="mt-4">
@@ -118,7 +120,7 @@ function Monitor({ engagement }: { engagement: Engagement }) {
   return (
     <>
       <PhaseTrack activity={activity} />
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
         <LogPanel id={engagement.id} phase="execution" live={live} />
         <div className="space-y-5">
           <Agents activity={activity} />
@@ -126,7 +128,7 @@ function Monitor({ engagement }: { engagement: Engagement }) {
           <Card>
             <div className="flex items-baseline justify-between">
               <CardTitle>Findings</CardTitle>
-              <Link to={`/findings?engagement=${engagement.id}`} className="text-sm text-muted-foreground hover:text-foreground">
+              <Link to={`/findings?engagement=${engagement.id}`} className="text-sm font-medium text-primary-ink underline-offset-3 hover:underline">
                 See all {findings.length > 0 && findings.length}
               </Link>
             </div>
@@ -135,7 +137,7 @@ function Monitor({ engagement }: { engagement: Engagement }) {
               {findings.slice(0, 5).map((finding) => (
                 <li key={finding.id}>
                   <SeverityBadge severity={finding.severity} />
-                  <p className="mt-0.5 break-words">{finding.title}</p>
+                  <p className="mt-1 break-words">{finding.title}</p>
                 </li>
               ))}
             </ul>

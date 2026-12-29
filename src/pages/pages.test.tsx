@@ -3,8 +3,10 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import type { DashboardSummary } from "@/bindings/DashboardSummary";
+import type { EngagementStatus } from "@/bindings/EngagementStatus";
 import type { TranscriptEntry } from "@/bindings/TranscriptEntry";
 import { EngagementView } from "@/components/engagement/EngagementView";
+import { position } from "@/components/Steps";
 import { BACKEND_EVENT } from "@/lib/ipc";
 import { useBackendEvents } from "@/lib/useBackendEvents";
 import { engagement, findings, scopes } from "@/mock/data";
@@ -22,9 +24,31 @@ const summary: DashboardSummary = {
   recent_engagements: [],
 };
 
+const connection = { connected: true, message: "", engagement: "lab-one", model_profile: "eco" };
+
 it("starts new users at the approved scopes", async () => {
-  renderWithBackend(<Dashboard />, { dashboard: summary });
+  renderWithBackend(<Dashboard />, { dashboard: summary, connection_status: connection });
   expect(await screen.findByRole("link", { name: "Add an approved scope" })).toHaveAttribute("href", "/settings");
+  expect(await screen.findByRole("heading", { name: "Start Decepticon (done)" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "New engagement" })).not.toBeInTheDocument();
+});
+
+it("tells users with a scope how to start Decepticon, and lets them go on", async () => {
+  const offline = { connected: false, message: "The stack is not running.", engagement: null, model_profile: null };
+  renderWithBackend(<Dashboard />, { dashboard: { ...summary, approved_scopes: 1 }, connection_status: offline });
+  expect(await screen.findByText("decepticon start")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "New engagement" })).toHaveAttribute("href", "/new");
+});
+
+it("marks the step an engagement has reached", () => {
+  const started = "2026-01-01T00:00:00Z";
+  const step = (status: EngagementStatus, execution_started_at: string | null = null) => position({ status, execution_started_at });
+  expect(position(null)).toEqual({ step: 0, tone: "active" });
+  expect(step("plan_ready")).toEqual({ step: 2, tone: "waiting" });
+  expect(step("rejected")).toEqual({ step: 2, tone: "ended" });
+  expect(step("failed")).toEqual({ step: 1, tone: "ended" });
+  expect(step("failed", started)).toEqual({ step: 3, tone: "ended" });
+  expect(step("completed", started)).toEqual({ step: 4, tone: "done" });
 });
 
 it("puts a waiting plan at the top of the dashboard", async () => {

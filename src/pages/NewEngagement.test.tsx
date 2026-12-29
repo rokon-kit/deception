@@ -51,6 +51,7 @@ it("cannot continue while a safety check fails", async () => {
   await userEvent.type(screen.getByLabelText("Goal"), "Check the login");
   expect(await screen.findByText("The stack allows 10.0.0.9.")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Create plan" })).toBeDisabled();
+  expect(screen.getByText("Fix the failed safety check to continue.")).toBeInTheDocument();
 });
 
 it("points to Settings when nothing is approved", async () => {

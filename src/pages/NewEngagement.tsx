@@ -8,17 +8,18 @@ import type { Scope } from "@/bindings/Scope";
 import type { Settings } from "@/bindings/Settings";
 import { EnvironmentTag } from "@/components/badges";
 import { EmptyState, ErrorNotice, Loading, PageHeader } from "@/components/feedback";
+import { Steps } from "@/components/Steps";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
-import { Segmented } from "@/components/ui/controls";
+import { ChoiceCards } from "@/components/ui/controls";
 import { Field, Textarea } from "@/components/ui/form";
 import { Select } from "@/components/ui/select";
 import { api } from "@/lib/ipc";
 import { PROFILES, SCAN_MODES } from "@/lib/labels";
 import { useAction, usePreflight, useScopes, useSettings } from "@/lib/queries";
 
-const options = <T extends string>(entries: Record<T, { label: string }>) =>
-  (Object.keys(entries) as T[]).map((value) => ({ value, label: entries[value].label }));
+const options = <T extends string>(entries: Record<T, { label: string; hint: string }>) =>
+  (Object.keys(entries) as T[]).map((value) => ({ value, ...entries[value] }));
 
 export function NewEngagement() {
   const scopes = useScopes();
@@ -28,6 +29,7 @@ export function NewEngagement() {
   return (
     <>
       <PageHeader title="New engagement">Decepticon first writes a plan. Nothing runs until you approve it.</PageHeader>
+      <Steps engagement={null} />
       <ErrorNotice error={error} />
       {!error && (!active || !settings.data) && <Loading />}
       {active?.length === 0 && (
@@ -58,11 +60,21 @@ function EngagementForm({ scopes, defaults }: { scopes: Scope[]; defaults: Setti
   const scope = scopes.find((entry) => entry.id === scopeId);
   const preflight = usePreflight(scopeId, profile);
   const create = useAction(api.createEngagement);
-  const ready = preflight.data?.ready === true && goal.trim() !== "";
+  const described = goal.trim() !== "";
+  const ready = preflight.data?.ready === true && described;
+  /** Why the button is off. Someone who cannot continue should never have to guess. */
+  const missing =
+    scopeId === null
+      ? "Choose an approved scope to continue."
+      : preflight.data?.ready === false || preflight.error
+        ? "Fix the failed safety check to continue."
+        : !described
+          ? "Describe your goal to continue."
+          : null;
 
   return (
     <form
-      className="grid items-start gap-6 lg:grid-cols-[1fr_21rem]"
+      className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]"
       onSubmit={(event) => {
         event.preventDefault();
         if (!scopeId || !ready) return;
@@ -71,13 +83,13 @@ function EngagementForm({ scopes, defaults }: { scopes: Scope[]; defaults: Setti
         });
       }}
     >
-      <Card className="space-y-7 p-6">
+      <Card className="space-y-8 p-7">
         <Field
           id="scope"
           label="Approved scope"
           hint={
             <>
-              Missing a target? <Link to="/settings" className="underline">Add it in Settings</Link>.
+              Missing a target? <Link to="/settings" className="font-medium text-primary-ink underline underline-offset-3">Add it in Settings</Link>.
             </>
           }
         >
@@ -89,7 +101,7 @@ function EngagementForm({ scopes, defaults }: { scopes: Scope[]; defaults: Setti
             options={scopes.map((entry) => ({ value: entry.id, label: entry.name, detail: entry.target }))}
           />
           {scope && (
-            <div className="rounded-md bg-raised p-3.5 text-sm">
+            <div className="rounded-md bg-soft/60 p-4 text-sm">
               <p className="flex items-center gap-2">
                 <span className="font-mono font-medium break-all">{scope.target}</span>
                 <EnvironmentTag environment={scope.environment} />
@@ -108,14 +120,12 @@ function EngagementForm({ scopes, defaults }: { scopes: Scope[]; defaults: Setti
           />
         </Field>
         <div className="space-y-2">
-          <p className="text-sm font-medium">Model profile</p>
-          <Segmented aria-label="Model profile" value={profile} onChange={setProfile} options={options(PROFILES)} />
-          <p className="text-sm text-muted-foreground">{PROFILES[profile].hint}.</p>
+          <p className="text-sm font-semibold">Model profile</p>
+          <ChoiceCards aria-label="Model profile" value={profile} onChange={setProfile} options={options(PROFILES)} />
         </div>
         <div className="space-y-2">
-          <p className="text-sm font-medium">Depth</p>
-          <Segmented aria-label="Depth" value={scanMode} onChange={setScanMode} options={options(SCAN_MODES)} />
-          <p className="text-sm text-muted-foreground">{SCAN_MODES[scanMode].hint}.</p>
+          <p className="text-sm font-semibold">Depth</p>
+          <ChoiceCards aria-label="Depth" value={scanMode} onChange={setScanMode} options={options(SCAN_MODES)} />
         </div>
       </Card>
       <div className="space-y-4 lg:sticky lg:top-6">
@@ -137,9 +147,12 @@ function EngagementForm({ scopes, defaults }: { scopes: Scope[]; defaults: Setti
             </Button>
           )}
         </Card>
-        <Button type="submit" size="lg" className="w-full" disabled={!ready || create.isPending}>
+        <Button type="submit" size="lg" className="w-full" disabled={!ready || create.isPending} aria-describedby="missing">
           {create.isPending ? "Asking the planner…" : "Create plan"}
         </Button>
+        <p id="missing" className="text-center text-sm text-muted-foreground empty:hidden">
+          {missing}
+        </p>
         <ErrorNotice error={create.error} />
       </div>
     </form>
@@ -152,9 +165,13 @@ function Checks({ preflight }: { preflight: Preflight }) {
       {preflight.checks.map((check) => (
         <li key={check.label} className="flex gap-2.5">
           {check.passed ? (
-            <Check className="mt-0.5 size-4 shrink-0 text-success" aria-label="Passed" />
+            <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-soft">
+              <Check className="size-3.5 text-success" strokeWidth={3} aria-label="Passed" />
+            </span>
           ) : (
-            <X className="mt-0.5 size-4 shrink-0 text-danger" aria-label="Failed" />
+            <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-danger-soft">
+              <X className="size-3.5 text-danger" strokeWidth={3} aria-label="Failed" />
+            </span>
           )}
           <span className="min-w-0">
             {check.label}
