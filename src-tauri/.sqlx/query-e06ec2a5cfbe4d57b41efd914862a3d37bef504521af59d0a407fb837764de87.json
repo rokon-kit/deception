@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO plan_approvals (id, engagement_id, plan_id, plan_digest, approved_by, statement, approved_at)\n         VALUES (?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "e06ec2a5cfbe4d57b41efd914862a3d37bef504521af59d0a407fb837764de87"
+}

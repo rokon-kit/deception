@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT idx, role, text, tool_calls, name, seen_at FROM transcript_entries\n          WHERE engagement_id = ? AND phase = ? ORDER BY idx",
+  "describe": {
+    "columns": [
+      {
+        "name": "idx",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "idx"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "text",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "name": "tool_calls",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "tool_calls"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "seen_at",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transcript_entries",
+            "name": "seen_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "6c830fdcf68d3e5a4d6953edc87bcd10147fa68cdc1420b088b910d7084f23f8"
+}

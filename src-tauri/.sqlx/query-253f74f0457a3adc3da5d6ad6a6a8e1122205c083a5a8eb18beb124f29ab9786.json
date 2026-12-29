@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT OR IGNORE INTO transcript_entries\n                (engagement_id, phase, idx, role, text, tool_calls, name, seen_at)\n             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "253f74f0457a3adc3da5d6ad6a6a8e1122205c083a5a8eb18beb124f29ab9786"
+}

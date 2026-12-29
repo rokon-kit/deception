@@ -1,0 +1,206 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT f.id, f.engagement_id, e.scope_name AS engagement_name,\n                  f.source AS \"source: FindingSource\", f.title, f.severity AS \"severity: Severity\",\n                  f.kind, f.asset, f.description, f.evidence, f.remediation, f.cwe, f.cve,\n                  f.verification, f.first_seen, f.last_seen\n             FROM findings f JOIN engagements e ON e.id = f.engagement_id\n            WHERE (?1 IS NULL OR f.rowid IN (SELECT rowid FROM findings_fts WHERE findings_fts MATCH ?1))\n              AND (?2 OR f.severity IN (SELECT value FROM json_each(?3)))\n              AND (?4 IS NULL OR f.engagement_id = ?4)\n            ORDER BY CASE f.severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2\n                                     WHEN 'low' THEN 3 ELSE 4 END, f.first_seen DESC\n            LIMIT ?5",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "engagement_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "engagement_id"
+          }
+        }
+      },
+      {
+        "name": "engagement_name",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "scope_name"
+          }
+        }
+      },
+      {
+        "name": "source: FindingSource",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "severity: Severity",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "severity"
+          }
+        }
+      },
+      {
+        "name": "kind",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "name": "asset",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "asset"
+          }
+        }
+      },
+      {
+        "name": "description",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "name": "evidence",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "evidence"
+          }
+        }
+      },
+      {
+        "name": "remediation",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "remediation"
+          }
+        }
+      },
+      {
+        "name": "cwe",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "cwe"
+          }
+        }
+      },
+      {
+        "name": "cve",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "cve"
+          }
+        }
+      },
+      {
+        "name": "verification",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "verification"
+          }
+        }
+      },
+      {
+        "name": "first_seen",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "first_seen"
+          }
+        }
+      },
+      {
+        "name": "last_seen",
+        "ordinal": 15,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "last_seen"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "702356ecf005f9b76d86c14a55d7ecf89e1cce9058b448a6b8e8875429b30be1"
+}

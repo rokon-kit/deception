@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT plan_digest, approved_by, statement, approved_at FROM plan_approvals\n          WHERE engagement_id = ? AND plan_digest = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "plan_digest",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "plan_approvals",
+            "name": "plan_digest"
+          }
+        }
+      },
+      {
+        "name": "approved_by",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "plan_approvals",
+            "name": "approved_by"
+          }
+        }
+      },
+      {
+        "name": "statement",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "plan_approvals",
+            "name": "statement"
+          }
+        }
+      },
+      {
+        "name": "approved_at",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "plan_approvals",
+            "name": "approved_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d3732d61790e97020b1a5fba7bc94bb22b14d30f1f048ce5e64850b003a955e2"
+}

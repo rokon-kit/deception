@@ -1,0 +1,218 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, scope_id, scope_name, target, environment AS \"environment: Environment\",\n                      authorization_ref, decepticon_name, goal,\n                      model_profile AS \"model_profile: ModelProfile\", scan_mode AS \"scan_mode: ScanMode\",\n                      status AS \"status: EngagementStatus\", status_note, planning_thread_id,\n                      execution_thread_id, created_at, execution_started_at, finished_at\n                 FROM engagements ORDER BY created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "scope_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "scope_id"
+          }
+        }
+      },
+      {
+        "name": "scope_name",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "scope_name"
+          }
+        }
+      },
+      {
+        "name": "target",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "target"
+          }
+        }
+      },
+      {
+        "name": "environment: Environment",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "environment"
+          }
+        }
+      },
+      {
+        "name": "authorization_ref",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "authorization_ref"
+          }
+        }
+      },
+      {
+        "name": "decepticon_name",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "decepticon_name"
+          }
+        }
+      },
+      {
+        "name": "goal",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "goal"
+          }
+        }
+      },
+      {
+        "name": "model_profile: ModelProfile",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "model_profile"
+          }
+        }
+      },
+      {
+        "name": "scan_mode: ScanMode",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "scan_mode"
+          }
+        }
+      },
+      {
+        "name": "status: EngagementStatus",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "status_note",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "status_note"
+          }
+        }
+      },
+      {
+        "name": "planning_thread_id",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "planning_thread_id"
+          }
+        }
+      },
+      {
+        "name": "execution_thread_id",
+        "ordinal": 13,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "execution_thread_id"
+          }
+        }
+      },
+      {
+        "name": "created_at",
+        "ordinal": 14,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "name": "execution_started_at",
+        "ordinal": 15,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "execution_started_at"
+          }
+        }
+      },
+      {
+        "name": "finished_at",
+        "ordinal": 16,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "engagements",
+            "name": "finished_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "181fc7006ad561df4ca5d6c0c5fa03c9ee228a69a51ceaf53b675336fe63b626"
+}

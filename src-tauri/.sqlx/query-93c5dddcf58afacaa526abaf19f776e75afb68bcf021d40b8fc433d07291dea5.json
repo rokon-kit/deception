@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE engagements SET execution_thread_id = ?, execution_started_at = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "93c5dddcf58afacaa526abaf19f776e75afb68bcf021d40b8fc433d07291dea5"
+}

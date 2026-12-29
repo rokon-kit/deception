@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT graph, captured_at FROM graph_snapshots WHERE engagement_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "graph",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "graph_snapshots",
+            "name": "graph"
+          }
+        }
+      },
+      {
+        "name": "captured_at",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "graph_snapshots",
+            "name": "captured_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "9a3bc05133b5e68fcc5df21117fcf68efc874a1179350942d01366b4539624c7"
+}

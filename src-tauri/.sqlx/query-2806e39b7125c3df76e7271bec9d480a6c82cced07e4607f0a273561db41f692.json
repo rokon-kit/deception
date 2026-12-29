@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT COALESCE(MAX(idx), -1) + 1 AS \"next!: i64\"\n             FROM transcript_entries WHERE engagement_id = ? AND phase = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "next!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "2806e39b7125c3df76e7271bec9d480a6c82cced07e4607f0a273561db41f692"
+}

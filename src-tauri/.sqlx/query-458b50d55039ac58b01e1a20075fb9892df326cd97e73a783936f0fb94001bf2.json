@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE engagements SET planning_thread_id = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "458b50d55039ac58b01e1a20075fb9892df326cd97e73a783936f0fb94001bf2"
+}

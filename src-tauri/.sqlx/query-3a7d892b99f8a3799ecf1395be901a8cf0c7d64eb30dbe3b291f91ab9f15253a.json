@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO findings\n                (id, engagement_id, source, source_key, title, severity, kind, asset, description,\n                 evidence, remediation, cwe, cve, verification, first_seen, last_seen)\n             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n             ON CONFLICT (engagement_id, source, source_key) DO UPDATE SET\n                title = excluded.title, severity = excluded.severity, kind = excluded.kind,\n                asset = excluded.asset, description = excluded.description,\n                evidence = excluded.evidence, remediation = excluded.remediation,\n                cwe = excluded.cwe, cve = excluded.cve, verification = excluded.verification,\n                last_seen = excluded.last_seen\n             RETURNING id AS \"id!\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 16
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3a7d892b99f8a3799ecf1395be901a8cf0c7d64eb30dbe3b291f91ab9f15253a"
+}

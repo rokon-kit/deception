@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO approved_scopes\n            (id, name, target, target_kind, environment, authorization_ref, added_by, date_added, active)\n         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "fa3e3810b6ec6e6585203e721ec24ea7b486887ad693bd604fb06af5eb4f03ae"
+}

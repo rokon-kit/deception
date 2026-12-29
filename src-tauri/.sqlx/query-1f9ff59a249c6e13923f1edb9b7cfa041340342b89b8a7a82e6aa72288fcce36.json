@@ -1,0 +1,40 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT substr(first_seen, 1, 10) AS \"day!: String\", severity AS \"severity: Severity\",\n                  COUNT(*) AS \"count!: i64\"\n             FROM findings WHERE first_seen >= ? GROUP BY 1, 2 ORDER BY 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "day!: String",
+        "ordinal": 0,
+        "type_info": "Null",
+        "origin": "Expression"
+      },
+      {
+        "name": "severity: Severity",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "severity"
+          }
+        }
+      },
+      {
+        "name": "count!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "1f9ff59a249c6e13923f1edb9b7cfa041340342b89b8a7a82e6aa72288fcce36"
+}

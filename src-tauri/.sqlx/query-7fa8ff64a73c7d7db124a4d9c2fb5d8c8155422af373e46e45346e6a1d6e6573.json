@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO graph_snapshots (engagement_id, graph, captured_at) VALUES (?, ?, ?)\n         ON CONFLICT (engagement_id) DO UPDATE SET graph = excluded.graph, captured_at = excluded.captured_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "7fa8ff64a73c7d7db124a4d9c2fb5d8c8155422af373e46e45346e6a1d6e6573"
+}

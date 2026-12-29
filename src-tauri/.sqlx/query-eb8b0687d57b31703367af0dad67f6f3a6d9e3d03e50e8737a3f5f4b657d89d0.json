@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE engagements SET status = ?, status_note = ?, finished_at = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "eb8b0687d57b31703367af0dad67f6f3a6d9e3d03e50e8737a3f5f4b657d89d0"
+}

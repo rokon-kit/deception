@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE approved_scopes\n            SET name = ?, target = ?, target_kind = ?, environment = ?, authorization_ref = ?\n          WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "9114e535713bd5c8d85f93ddaaa93c19187eabd0e6aca2c92e83d3e01fdae96c"
+}

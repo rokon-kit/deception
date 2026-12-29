@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT severity AS \"severity: Severity\", COUNT(*) AS \"count!: i64\" FROM findings GROUP BY severity",
+  "describe": {
+    "columns": [
+      {
+        "name": "severity: Severity",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "findings",
+            "name": "severity"
+          }
+        }
+      },
+      {
+        "name": "count!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "a5a500161fc858c01a5a90f8c55b5d03325eb4aad3d4bd6aaf1e821d8cd3b339"
+}

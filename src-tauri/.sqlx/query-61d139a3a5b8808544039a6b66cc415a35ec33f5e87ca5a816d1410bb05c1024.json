@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO engagements\n            (id, scope_id, scope_name, target, environment, authorization_ref, decepticon_name,\n             goal, model_profile, scan_mode, status, created_at)\n         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'planning', ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "61d139a3a5b8808544039a6b66cc415a35ec33f5e87ca5a816d1410bb05c1024"
+}

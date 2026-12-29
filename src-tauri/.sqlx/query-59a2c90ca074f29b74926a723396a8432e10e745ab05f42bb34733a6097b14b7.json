@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, name, target, target_kind AS \"target_kind: TargetKind\",\n                  environment AS \"environment: Environment\", authorization_ref,\n                  added_by, date_added, active AS \"active: bool\"\n             FROM approved_scopes ORDER BY active DESC, name COLLATE NOCASE",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "target",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "target"
+          }
+        }
+      },
+      {
+        "name": "target_kind: TargetKind",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "target_kind"
+          }
+        }
+      },
+      {
+        "name": "environment: Environment",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "environment"
+          }
+        }
+      },
+      {
+        "name": "authorization_ref",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "authorization_ref"
+          }
+        }
+      },
+      {
+        "name": "added_by",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "added_by"
+          }
+        }
+      },
+      {
+        "name": "date_added",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "date_added"
+          }
+        }
+      },
+      {
+        "name": "active: bool",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "approved_scopes",
+            "name": "active"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "59a2c90ca074f29b74926a723396a8432e10e745ab05f42bb34733a6097b14b7"
+}
